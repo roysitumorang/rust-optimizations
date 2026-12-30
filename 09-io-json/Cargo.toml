@@ -1,0 +1,22 @@
+[package]
+name = "io-json"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bench]]
+name = "io-json"
+harness = false
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+[dev-dependencies]
+alloc-count.workspace = true
+divan.workspace = true
+[lints]
+workspace = true
+
+[lib]
+bench = false

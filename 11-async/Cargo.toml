@@ -1,0 +1,21 @@
+[package]
+name = "async-lesson"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bench]]
+name = "async-lesson"
+harness = false
+[dependencies]
+tokio.workspace = true
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+divan.workspace = true
+[lints]
+workspace = true
+
+[lib]
+bench = false

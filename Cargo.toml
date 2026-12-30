@@ -1,0 +1,47 @@
+[workspace]
+resolver = "3"
+members = ["alloc-count", "[01][0-9]-*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+
+[workspace.dependencies]
+alloc-count = { path = "alloc-count" }
+divan = "0.1.21"
+mimalloc = "3"
+regex = "1"
+rustc-hash = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = "warn"
+
+# Lesson 13 measures what these settings do.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+# The same optimised build, plus symbols so that profilers can show names.
+[profile.profiling]
+inherits = "release"
+debug = "line-tables-only"
+
+# Variants compared in lesson 13.
+[profile.plain]
+inherits = "release"
+lto = false
+codegen-units = 16
+
+[profile.small]
+inherits = "release"
+opt-level = "z"
+panic = "abort"
+strip = true

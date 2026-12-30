@@ -1,0 +1,21 @@
+[package]
+name = "strings"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bench]]
+name = "strings"
+harness = false
+[dependencies]
+
+[dev-dependencies]
+alloc-count.workspace = true
+divan.workspace = true
+[lints]
+workspace = true
+
+[lib]
+bench = false
